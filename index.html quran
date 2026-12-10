@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Akbar Online Quran Academy | Learn Quran Online Worldwide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+  a { text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Top Bar */
+  .top-bar { background: #022c22; color: #ecfdf5; font-size: 13px; padding: 10px 0; border-bottom: 1px solid #065f46; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .gold-text { color: #fbbf24; font-weight: 700; }
+
+  /* Header */
+  header { background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon { width: 44px; height: 44px; background: #064e3b; color: #fbbf24; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; }
+  .brand-name { font-size: 21px; font-weight: 800; color: #022c22; line-height: 1.1; }
+  .brand-sub { font-size: 11px; font-weight: 700; color: #d97706; text-transform: uppercase; letter-spacing: 1px; }
+  nav { display: flex; gap: 24px; align-items: center; }
+  nav a { color: #334155; font-weight: 600; font-size: 15px; transition: 0.2s; }
+  nav a:hover { color: #059669; }
+  .btn-primary { background: #f59e0b; color: #022c22; font-weight: 700; padding: 12px 24px; border-radius: 8px; display: inline-block; transition: 0.3s; border: none; cursor: pointer; font-size: 15px; }
+  .btn-primary:hover { background: #d97706; transform: translateY(-2px); }
+  .btn-secondary { border: 2px solid #ffffff; color: #ffffff; font-weight: 700; padding: 10px 24px; border-radius: 8px; display: inline-block; transition: 0.3s; font-size: 15px; }
+  .btn-secondary:hover { background: #ffffff; color: #064e3b; }
+
+  /* Hero Banner */
+  .hero { background: linear-gradient(rgba(2, 44, 34, 0.88), rgba(6, 78, 59, 0.92)), url('https://unsplash.com') center/cover no-repeat; color: #ffffff; text-align: center; padding: 95px 20px; }
+  .bismillah { font-size: 36px; color: #fcd34d; margin-bottom: 14px; font-family: Georgia, serif; }
+  .hero-badge { background: rgba(251, 191, 36, 0.15); border: 1px solid #fbbf24; color: #fde68a; padding: 6px 18px; border-radius: 50px; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 20px; }
+  .hero h1 { font-size: 42px; max-width: 850px; margin: 0 auto 20px; line-height: 1.25; font-weight: 800; }
+  .hero p { font-size: 18px; color: #d1fae5; max-width: 720px; margin: 0 auto 34px; }
+  .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* Stats Bar */
+  .stats-bar { background: #064e3b; color: #ffffff; padding: 32px 20px; border-top: 1px solid #047857; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .stat-item h3 { font-size: 28px; color: #fbbf24; font-weight: 800; }
+  .stat-item p { font-size: 14px; color: #a7f3d0; margin-top: 4px; }
+
+  /* General Section */
+  .section { padding: 80px 20px; }
+  .section-header { text-align: center; max-width: 680px; margin: 0 auto 50px; }
+  .section-tag { color: #d97706; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; }
+  .section-title { font-size: 34px; color: #022c22; margin-top: 8px; font-weight: 800; }
+  .section-desc { color: #475569; margin-top: 10px; font-size: 16px; }
+
+  /* About Section */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+  .about-img { border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); width: 100%; height: 360px; object-fit: cover; }
+  .about-list { list-style: none; margin: 20px 0 28px; }
+  .about-list li { padding: 8px 0; font-weight: 600; color: #064e3b; }
+
+  /* Courses Grid */
+  .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .course-card { background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s; }
+  .course-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.1); }
+  .course-img { width: 100%; height: 190px; object-fit: cover; }
+  .course-body { padding: 24px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .course-body h3 { font-size: 20px; color: #022c22; margin-bottom: 10px; font-weight: 700; }
+  .course-body p { font-size: 14px; color: #475569; margin-bottom: 20px; }
+  .course-btn { background: #ecfdf5; color: #065f46; font-weight: 700; padding: 10px 16px; border-radius: 8px; text-align: center; display: block; border: 1px solid #a7f3d0; cursor: pointer; transition: 0.2s; }
+  .course-btn:hover { background: #059669; color: #ffffff; }
+
+  /* Features & Steps (Dark Section) */
+  .dark-section { background: #022c22; color: #ffffff; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-box { background: #064e3b; padding: 28px; border-radius: 14px; border: 1px solid #047857; }
+  .feature-box h3 { color: #fbbf24; font-size: 19px; margin-bottom: 10px; }
+  .feature-box p { color: #d1fae5; font-size: 14px; }
+
+  .steps-container { background: #065f46; border-radius: 18px; padding: 45px 30px; margin-top: 60px; border: 1px solid #10b981; text-align: center; }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px; }
+  .step-num { width: 50px; height: 50px; background: #f59e0b; color: #022c22; font-size: 22px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
+
+  /* Pricing Grid */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
+  .price-card { background: #ffffff; border-radius: 16px; padding: 36px 28px; text-align: center; border: 1px solid #cbd5e1; box-shadow: 0 6px 20px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+  .price-featured { background: #022c22; color: #ffffff; border: 3px solid #f59e0b; transform: scale(1.03); }
+  .popular-tag { background: #f59e0b; color: #022c22; font-size: 12px; font-weight: 800; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 12px; }
+  .price-val { font-size: 42px; font-weight: 800; color: #064e3b; margin: 16px 0; }
+  .price-featured .price-val { color: #fbbf24; }
+  .price-features { list-style: none; text-align: left; margin-bottom: 28px; font-size: 15px; }
+  .price-features li { padding: 9px 0; border-bottom: 1px solid rgba(148,163,184,0.2); }
+
+  /* FAQ & Trial Form */
+  .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  details { background: #ffffff; padding: 18px 22px; border-radius: 10px; margin-bottom: 14px; border: 1px solid #cbd5e1; }
+  summary { font-weight: 700; color: #022c22; cursor: pointer; font-size: 16px; }
+  details p { margin-top: 10px; font-size: 14px; color: #475569; }
+
+  .trial-card { background: #ffffff; padding: 36px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+  .input-group { margin-bottom: 16px; }
+  .input-group label { display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .input-group input, .input-group select { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #f8fafc; }
+  .btn-whatsapp { width: 100%; background: #16a34a; color: #ffffff; font-weight: 800; padding: 15px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+  .btn-whatsapp:hover { background: #15803d; }
+
+  /* Footer */
+  footer { background: #022c22; color: #a7f3d0; padding: 60px 20px 30px; font-size: 14px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 35px; border-bottom: 1px solid #065f46; }
+  footer h4 { color: #ffffff; font-size: 18px; margin-bottom: 14px; }
+  footer p, footer li { margin-bottom: 8px; list-style: none; }
+  footer a { color: #a7f3d0; }
+  footer a:hover { color: #fbbf24; }
+
+  /* Floating WhatsApp Button */
+  .wa-float { position: fixed; bottom: 24px; right: 24px; background: #22c55e; color: #ffffff; padding: 14px 22px; border-radius: 50px; font-weight: 800; font-size: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.25); z-index: 9999; border: none; cursor: pointer; transition: 0.3s; }
+  .wa-float:hover { background: #16a34a; transform: scale(1.05); }
+
+  /* Mobile Responsive */
+  @media (max-width: 900px) {
+    .courses-grid, .features-grid, .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .about-grid, .bottom-grid, .footer-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .price-featured { transform: none; }
+    nav { display: none; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container flex-between">
+      <div>WhatsApp: <a href="#" onclick="chatWA('Assalam-o-Alaikum Hafiz Sadeeq Akbar! I want to inquire about Quran classes.')" class="gold-text">+92 314 9479477</a> &nbsp;|&nbsp; Principal: <span class="gold-text">Hafiz Sadeeq Akbar</span></div>
+      <div>1-on-1 Live Online Quran Classes Worldwide</div>
+    </div>
+  </div>
+
+Use code with caution.
+☪
+
+Al Akbar
+Online Quran Academy
+
+
+
+Home
+About Us
+Courses
+Why Us
+Fee Plans
+FAQs
+
+Book Free Trial
+
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+Welcome to Al Akbar Online Quran Academy
+Learn Holy Quran Online with Tajweed From the Comfort of Your Home
+Dedicated 1-on-1 live interactive Quran classes for kids and adults worldwide. Learn with experienced Male & Female teachers under the direct supervision of Hafiz Sadeeq Akbar.
+Book Free Trial Class
+Browse All Courses
+
+1-on-1Live Personal Attention
+24/7Flexible Class Timings
+Male & FemaleCertified Quran Tutors
+100%Free Trial Evaluation
+About Our Academy
+Welcome to Al Akbar Online Quran Academy
+We are dedicated to spreading the authentic teachings of the Holy Quran to Muslim families across the globe. Under the leadership of Hafiz Sadeeq Akbar, our academy provides structured, patient, and engaging online Quran education for children and adults.
+• ✔ Qualified & Experienced Male and Female Teachers
+• ✔ Step-by-Step Tajweed & Makharij Training
+• ✔ Easy Classes via Zoom, Skype, or WhatsApp
+• ✔ Classes Available in English and Urdu
+Start Your Free Trial Today
+
+Structured Islamic Learning
+Our Featured Quran Courses
+Choose from our comprehensive range of online Quran and Islamic courses designed for every age group.
+Noorani Qaida Course
+The essential foundation for beginners and kids to learn Arabic alphabets, joint letters, vowels (Harakat), and accurate pronunciation (Makharij).
+Enroll on WhatsApp →
+
+Quran Reading (Nazra)
+Learn to recite the complete Holy Quran fluently from start to finish with proper rhythm and confidence under daily teacher supervision.
+Enroll on WhatsApp →
+
+Quran with Tajweed
+Master advanced Tajweed rules including Noon Sakinah, Meem Sakinah, Qalqalah, and Madd to beautify your Quran recitation.
+Enroll on WhatsApp →
+
+Hifz-ul-Quran (Memorization)
+Memorize short Surahs, Juz Amma, or the entire Holy Quran with a disciplined daily Sabaq, Sabqi, and Manzil revision system.
+Enroll on WhatsApp →
+
+Quran Translation & Tafseer
+Understand the divine meanings and message of the Holy Quran in English or Urdu to strengthen your faith and daily practice.
+Enroll on WhatsApp →
+
+Islamic Studies & Daily Duas
+Learn complete Salah (Namaz), Six Kalimas, Masnoon Duas, Wudu method, and essential Islamic manners for kids and adults.
+Enroll on WhatsApp →
+
+
+
+Why Choose Us
+Key Features of Al Akbar Academy
+Try without personalization
